@@ -1,0 +1,164 @@
+package com.klef.sdp.controller;
+
+import com.klefsdp.model.User;
+import com.klefsdp.service.UserService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import javax.servlet.http.HttpSession;
+import java.util.List;
+
+@Controller
+@RequestMapping("/user")
+public class UserController {
+
+    @Autowired
+    private UserService userService;
+
+    // Dashboard for logged-in users
+    @GetMapping("/dashboard")
+    public String showDashboard(HttpSession session, Model model) {
+        User user = (User) session.getAttribute("user");
+        if (user == null) {
+            return "redirect:/login";
+        }
+        
+        model.addAttribute("user", user);
+        return "dashboard";
+    }
+
+    // View user profile
+    @GetMapping("/profile")
+    public String viewProfile(HttpSession session, Model model) {
+        User user = (User) session.getAttribute("user");
+        if (user == null) {
+            return "redirect:/login";
+        }
+        
+        model.addAttribute("user", user);
+        return "profile";
+    }
+
+    // Show edit profile form
+    @GetMapping("/edit-profile")
+    public String showEditProfileForm(HttpSession session, Model model) {
+        User user = (User) session.getAttribute("user");
+        if (user == null) {
+            return "redirect:/login";
+        }
+        
+        model.addAttribute("user", user);
+        return "edit-profile";
+    }
+
+    // Update user profile
+    @PostMapping("/update-profile")
+    public String updateProfile(@ModelAttribute User updatedUser, 
+                               HttpSession session, 
+                               RedirectAttributes redirectAttributes) {
+        User sessionUser = (User) session.getAttribute("user");
+        if (sessionUser == null) {
+            return "redirect:/login";
+        }
+        
+        // Get the user from database to update
+        User user = userService.findByUsername(sessionUser.getUsername());
+        if (user != null) {
+            user.setEmail(updatedUser.getEmail());
+            // Note: In a real application, you should hash the password
+            user.setPassword(updatedUser.getPassword());
+            
+            userService.saveUser(user);
+            session.setAttribute("user", user); // Update session
+            redirectAttributes.addFlashAttribute("success", "Profile updated successfully!");
+        } else {
+            redirectAttributes.addFlashAttribute("error", "User not found!");
+        }
+        
+        return "redirect:/user/profile";
+    }
+
+    // Show all users (Admin only)
+    @GetMapping("/all")
+    public String showAllUsers(HttpSession session, Model model) {
+        User user = (User) session.getAttribute("user");
+        if (user == null || !"ADMIN".equals(user.getRole())) {
+            return "redirect:/login";
+        }
+        
+        List<User> users = userService.getAllUsers();
+        model.addAttribute("users", users);
+        return "user-list";
+    }
+
+    // Delete user (Admin only)
+    @GetMapping("/delete/{id}")
+    public String deleteUser(@PathVariable Long id, 
+                           HttpSession session, 
+                           RedirectAttributes redirectAttributes) {
+        User user = (User) session.getAttribute("user");
+        if (user == null || !"ADMIN".equals(user.getRole())) {
+            return "redirect:/login";
+        }
+        
+        // Prevent admin from deleting themselves
+        if (user.getId().equals(id)) {
+            redirectAttributes.addFlashAttribute("error", "You cannot delete your own account!");
+            return "redirect:/user/all";
+        }
+        
+        userService.deleteUserById(id);
+        redirectAttributes.addFlashAttribute("success", "User deleted successfully!");
+        return "redirect:/user/all";
+    }
+
+    // Show change password form
+    @GetMapping("/change-password")
+    public String showChangePasswordForm(HttpSession session, Model model) {
+        User user = (User) session.getAttribute("user");
+        if (user == null) {
+            return "redirect:/login";
+        }
+        
+        model.addAttribute("user", user);
+        return "change-password";
+    }
+
+    // Process password change
+    @PostMapping("/change-password")
+    public String changePassword(@RequestParam String currentPassword,
+                                @RequestParam String newPassword,
+                                @RequestParam String confirmPassword,
+                                HttpSession session,
+                                RedirectAttributes redirectAttributes) {
+        User sessionUser = (User) session.getAttribute("user");
+        if (sessionUser == null) {
+            return "redirect:/login";
+        }
+        
+        User user = userService.findByUsername(sessionUser.getUsername());
+        if (user != null) {
+            // Check if current password matches
+            if (!user.getPassword().equals(currentPassword)) {
+                redirectAttributes.addFlashAttribute("error", "Current password is incorrect!");
+                return "redirect:/user/change-password";
+            }
+            
+            // Check if new passwords match
+            if (!newPassword.equals(confirmPassword)) {
+                redirectAttributes.addFlashAttribute("error", "New passwords do not match!");
+                return "redirect:/user/change-password";
+            }
+            
+            // Update password
+            user.setPassword(newPassword);
+            userService.saveUser(user);
+            redirectAttributes.addFlashAttribute("success", "Password changed successfully!");
+        }
+        
+        return "redirect:/user/profile";
+    }
+}

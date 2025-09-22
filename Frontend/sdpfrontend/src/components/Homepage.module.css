@@ -1,0 +1,100 @@
+/* Main page container */
+.pageContainer {
+  min-height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  background: #f8fafc;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  /* Remove left black sidebar for full width */
+}
+.header {
+  width: 100vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 40px 16px 40px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  position: relative;
+  z-index: 2;
+}
+.logoSection {
+  display: flex;
+  align-items: center;
+}
+.logo {
+  width: 48px;
+  height: 48px;
+  margin-right: 16px;
+}
+.siteName {
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: #2d3748;
+}
+.loginBtn {
+  background: #ff6600;
+  color: #fff;
+  border: none;
+  padding: 12px 36px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.loginBtn:hover {
+  background: #e65c00;
+}
+.centerContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 0;
+}
+.welcome {
+  font-size: 2.5rem;
+  color: #ff6600;
+  margin-bottom: 24px;
+  font-weight: 800;
+}
+.description {
+  font-size: 1.3rem;
+  color: #2d3748;
+  max-width: 700px;
+  margin: 0 auto 32px auto;
+}
+.selectRoleBtn {
+  background: #2563eb;
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  padding: 18px 36px;
+  margin-top: 24px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  transition: background 0.2s;
+}
+.selectRoleBtn:hover {
+  background: #1d4ed8;
+}
+/* .logoBox removed to eliminate white space below Welcome to FoodExpress */
+@media (max-width: 900px) {
+  .header {
+    padding: 18px 8px 12px 8px;
+  }
+  .centerContent {
+    padding: 24px 8px;
+  }
+  .welcome {
+    font-size: 2rem;
+  }
+}

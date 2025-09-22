@@ -1,0 +1,21 @@
+package com.klef.sdp.model;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+@Entity
+@Table(name = "managerorder")
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class ManagerOrder {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private Long userId;
+    private Long foodId;
+    private Integer quantity;
+
+    private String status = "PENDING";  // PENDING, ACCEPTED, REJECTED
+}

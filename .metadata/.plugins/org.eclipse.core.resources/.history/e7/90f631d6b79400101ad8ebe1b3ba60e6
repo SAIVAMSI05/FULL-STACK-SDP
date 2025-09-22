@@ -1,0 +1,10 @@
+package com.klef.sdp.service;
+
+import com.klef.sdp.model.ManagerFood;
+import java.util.List;
+
+public interface ManagerFoodService {
+    ManagerFood addFood(ManagerFood food);
+    void deleteFood(Long id);
+    List<ManagerFood> getAllFoods();
+}

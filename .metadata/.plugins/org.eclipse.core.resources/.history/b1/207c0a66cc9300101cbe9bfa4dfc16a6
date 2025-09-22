@@ -1,0 +1,32 @@
+package com.klef.sdp.controller;
+
+import com.klef.sdp.model.Manager;
+import com.klef.sdp.service.ManagerService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/manager")
+public class ManagerController {
+
+    @Autowired
+    private ManagerService managerService;
+
+    // Register manager
+    @PostMapping("/register")
+    public ResponseEntity<Manager> register(@RequestBody Manager manager) {
+        return ResponseEntity.ok(managerService.registerManager(manager));
+    }
+
+    // Login
+    @PostMapping("/login")
+    public ResponseEntity<Manager> login(@RequestParam String email, @RequestParam String password) {
+        Manager manager = managerService.login(email, password);
+        if (manager != null) {
+            return ResponseEntity.ok(manager);
+        } else {
+            return ResponseEntity.status(401).build(); // Unauthorized
+        }
+    }
+}

@@ -1,0 +1,10 @@
+package com.klef.sdp.service;
+
+import com.klef.sdp.model.ManagerOrder;
+import java.util.List;
+
+public interface ManagerOrderService {
+    ManagerOrder placeOrder(ManagerOrder order); // user places order
+    ManagerOrder updateOrderStatus(Long id, String status); // manager accepts/rejects
+    List<ManagerOrder> getAllOrders();
+}

@@ -1,0 +1,10 @@
+package com.klef.sdp.repository;
+
+import com.klef.sdp.model.Order;
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.List;
+
+public interface OrderRepository extends JpaRepository<Order, Long> {
+    // fetch orders by manager id (through food)
+    List<Order> findByFood_Manager_Id(Long managerId);
+}

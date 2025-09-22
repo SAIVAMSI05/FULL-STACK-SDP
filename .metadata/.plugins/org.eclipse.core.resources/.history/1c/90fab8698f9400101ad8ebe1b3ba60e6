@@ -1,0 +1,9 @@
+@PostMapping("/login")
+public ResponseEntity<?> login(@RequestBody Admin admin) {
+    Admin loggedIn = adminService.login(admin.getEmail(), admin.getPassword());
+    if (loggedIn != null) {
+        return ResponseEntity.ok(loggedIn);
+    } else {
+        return ResponseEntity.status(401).body("Invalid email or password");
+    }
+}

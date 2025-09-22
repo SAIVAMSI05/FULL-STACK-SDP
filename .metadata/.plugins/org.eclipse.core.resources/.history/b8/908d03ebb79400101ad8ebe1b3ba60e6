@@ -1,0 +1,32 @@
+package com.klef.sdp.controller;
+
+import com.klef.sdp.model.ManagerFood;
+import com.klef.sdp.service.ManagerFoodService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/manager/food")
+public class ManagerFoodController {
+
+    @Autowired
+    private ManagerFoodService foodService;
+
+    @PostMapping("/add")
+    public ManagerFood addFood(@RequestBody ManagerFood food) {
+        return foodService.addFood(food);
+    }
+
+    @DeleteMapping("/delete/{id}")
+    public String deleteFood(@PathVariable Long id) {
+        foodService.deleteFood(id);
+        return "Food deleted successfully";
+    }
+
+    @GetMapping("/all")
+    public List<ManagerFood> getAllFoods() {
+        return foodService.getAllFoods();
+    }
+}

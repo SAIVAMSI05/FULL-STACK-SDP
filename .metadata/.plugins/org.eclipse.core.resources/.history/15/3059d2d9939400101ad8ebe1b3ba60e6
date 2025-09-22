@@ -1,0 +1,31 @@
+package com.klef.sdp.service;
+
+import com.klef.sdp.model.ManagerFood;
+import com.klef.sdp.repository.ManagerFoodRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class ManagerFoodServiceImpl implements ManagerFoodService {
+
+    @Autowired
+    private ManagerFoodRepository foodRepository;
+
+    @Override
+    public ManagerFood addFood(ManagerFood food) {
+        food.setAvailable(true); // default available
+        return foodRepository.save(food);
+    }
+
+    @Override
+    public void deleteFood(Long id) {
+        foodRepository.deleteById(id);
+    }
+
+    @Override
+    public List<ManagerFood> getAllFoods() {
+        return foodRepository.findAll();
+    }
+}

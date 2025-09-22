@@ -1,0 +1,30 @@
+package com.klef.sdp.model;
+
+import jakarta.persistence.*;
+import lombok.Data;
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Table(name = "manager_orders") // Changed to snake_case and plural (common convention)
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class ManagerOrder {
+    
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = "user_id", nullable = false)
+    private Long userId;
+
+    @Column(name = "food_id", nullable = false)
+    private Long foodId;
+
+    @Column(nullable = false)
+    private Integer quantity;
+
+    @Column(nullable = false)
+    private String status = "PENDING";  // PENDING, ACCEPTED, REJECTED
+}

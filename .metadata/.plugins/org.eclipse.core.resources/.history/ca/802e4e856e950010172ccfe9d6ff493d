@@ -1,0 +1,59 @@
+package com.klef.sdp.controller;
+
+import com.klef.sdp.model.Admin;
+import com.klef.sdp.model.Manager;
+import com.klef.sdp.service.AdminService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/admin")
+public class AdminController {
+
+    @Autowired
+    private AdminService adminService;
+
+    // Signup
+    @PostMapping("/register")
+    public ResponseEntity<?> signup(@RequestBody Admin admin) {
+        try {
+            Admin saved = adminService.register(admin);
+            return ResponseEntity.ok(saved);
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
+    }
+
+    // Login
+    @PostMapping("/login")
+    public ResponseEntity<?> login(@RequestBody Admin admin) {
+        Admin loggedIn = adminService.login(admin.getEmail(), admin.getPassword());
+        if (loggedIn != null) {
+            return ResponseEntity.ok(loggedIn);
+        } else {
+            return ResponseEntity.status(401).body("Invalid email or password");
+        }
+    }
+
+    // Add Manager
+    @PostMapping("/manager/add")
+    public ResponseEntity<?> addManager(@RequestBody Manager manager) {
+        adminService.addManager(manager);
+        return ResponseEntity.ok("Manager added successfully!");
+    }
+
+    // Delete Manager
+    @DeleteMapping("/manager/{id}")
+    public ResponseEntity<?> deleteManager(@PathVariable Long id) {
+        adminService.deleteManager(id);
+        return ResponseEntity.ok("Manager deleted successfully!");
+    }
+
+    // Delete User
+    @DeleteMapping("/user/{id}")
+    public ResponseEntity<?> deleteUser(@PathVariable Long id) {
+        adminService.deleteUser(id);
+        return ResponseEntity.ok("User deleted successfully!");
+    }
+}

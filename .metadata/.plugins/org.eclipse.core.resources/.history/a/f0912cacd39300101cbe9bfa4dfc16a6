@@ -1,0 +1,23 @@
+package com.klef.sdp.model;
+
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "manager")
+public class Manager {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int id;
+
+    private String name;
+
+    @Column(unique = true, nullable = false)   // ✅ unique email
+    private String email;
+
+    private String password;
+    private String restaurantName;
+    private String restaurantAddress;
+
+    // Getters and Setters
+}

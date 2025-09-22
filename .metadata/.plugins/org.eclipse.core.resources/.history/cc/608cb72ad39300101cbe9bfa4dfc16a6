@@ -1,0 +1,23 @@
+package com.klef.sdp.service;
+
+import com.klef.sdp.model.Manager;
+import com.klef.sdp.repository.ManagerRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+@Service
+public class ManagerServiceImpl implements ManagerService {
+
+    @Autowired
+    private ManagerRepository managerRepo;
+
+    @Override
+    public Manager registerManager(Manager manager) {
+        return managerRepo.save(manager);
+    }
+
+    @Override
+    public Manager login(String email, String password) {
+        return managerRepo.findByEmailAndPassword(email, password);
+    }
+}

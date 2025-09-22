@@ -1,0 +1,41 @@
+package com.klef.sdp.controller;
+
+import com.klef.sdp.model.Admin;
+import com.klef.sdp.service.AdminService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+
+@RestController
+@RequestMapping("/api/admin")
+public class AdminController {
+
+    @Autowired
+    private AdminService adminService;
+
+    // -------- Signup / Register --------
+    @PostMapping("/register")
+    public ResponseEntity<?> register(@RequestBody Admin admin) {
+        try {
+            Admin saved = adminService.register(admin);
+            return ResponseEntity.ok(saved);
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
+    }
+
+    // -------- Login (JSON body) --------
+    @PostMapping("/login")
+    public ResponseEntity<?> login(@RequestBody Admin admin) {
+        if (admin.getEmail() == null || admin.getPassword() == null) {
+            return ResponseEntity.badRequest().body("email and password required");
+        }
+        Admin loggedIn = adminService.login(admin.getEmail(), admin.getPassword());
+        if (loggedIn != null) {
+            return ResponseEntity.ok(loggedIn);
+        } else {
+            return ResponseEntity.status(401).body("Invalid email or password");
+        }
+    }
+}

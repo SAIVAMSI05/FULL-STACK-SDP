@@ -1,0 +1,6 @@
+package com.klef.sdp.repository;
+
+import com.klef.sdp.model.Manager;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+give full code for manager repository 

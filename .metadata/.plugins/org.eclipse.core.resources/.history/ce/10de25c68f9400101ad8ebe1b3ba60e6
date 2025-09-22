@@ -1,0 +1,27 @@
+package com.klef.sdp.service;
+
+import com.klef.sdp.model.Admin;
+import com.klef.sdp.repository.AdminRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+@Service
+public class AdminService {
+
+    @Autowired
+    private AdminRepository adminRepository;
+
+    // Signup
+    public Admin register(Admin admin) {
+        // check if email already exists
+        if (adminRepository.findByEmail(admin.getEmail()) != null) {
+            throw new RuntimeException("Email already registered!");
+        }
+        return adminRepository.save(admin);
+    }
+
+    // Login
+    public Admin login(String email, String password) {
+        return adminRepository.findByEmailAndPassword(email, password);
+    }
+}

@@ -1,0 +1,50 @@
+/* src/styles/CustomerOrderHistory.css */
+.order-history-page {
+  max-width: 1000px;
+  margin: 24px auto;
+  padding: 0 16px;
+  color: inherit;
+}
+
+.order-history-page h2 {
+  margin-bottom: 14px;
+  text-align: left;
+}
+
+.no-orders {
+  text-align: center;
+  color: #999;
+  padding: 30px 0;
+}
+
+.order-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.order-card {
+  border: 1px solid rgba(255,255,255,0.03);
+  padding: 12px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.02);
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: inherit;
+}
+
+.order-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-top: 1px dashed rgba(255,255,255,0.02);
+}
+
+.oi-name { flex: 1; }
+.oi-qty { width: 60px; text-align: center; }
+.oi-price { width: 90px; text-align: right; }

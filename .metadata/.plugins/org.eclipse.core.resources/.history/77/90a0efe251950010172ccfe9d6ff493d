@@ -1,0 +1,65 @@
+package com.klef.sdp.controller;
+
+import com.klef.sdp.model.Admin;
+import com.klef.sdp.model.Manager;
+import com.klef.sdp.model.User;
+import com.klef.sdp.service.AdminService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/admin")
+public class AdminController {
+
+    @Autowired
+    private AdminService adminService;
+
+    // -------- Admin Register --------
+    @PostMapping("/register")
+    public ResponseEntity<?> register(@RequestBody Admin admin) {
+        try {
+            Admin saved = adminService.register(admin);
+            return ResponseEntity.ok(saved);
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
+    }
+
+    // -------- Admin Login --------
+    @PostMapping("/login")
+    public ResponseEntity<?> login(@RequestBody Admin admin) {
+        Admin loggedIn = adminService.login(admin.getEmail(), admin.getPassword());
+        if (loggedIn != null) {
+            return ResponseEntity.ok(loggedIn);
+        } else {
+            return ResponseEntity.status(401).body("Invalid email or password");
+        }
+    }
+
+    // -------- Add User --------
+    @PostMapping("/add-user")
+    public ResponseEntity<User> addUser(@RequestBody User user) {
+        return ResponseEntity.ok(adminService.addUser(user));
+    }
+
+    // -------- Delete User --------
+    @DeleteMapping("/delete-user/{id}")
+    public ResponseEntity<String> deleteUser(@PathVariable Long id) {
+        adminService.deleteUser(id);
+        return ResponseEntity.ok("User deleted successfully");
+    }
+
+    // -------- Add Manager --------
+    @PostMapping("/add-manager")
+    public ResponseEntity<Manager> addManager(@RequestBody Manager manager) {
+        return ResponseEntity.ok(adminService.addManager(manager));
+    }
+
+    // -------- Delete Manager --------
+    @DeleteMapping("/delete-manager/{id}")
+    public ResponseEntity<String> deleteManager(@PathVariable Long id) {
+        adminService.deleteManager(id);
+        return ResponseEntity.ok("Manager deleted successfully");
+    }
+}

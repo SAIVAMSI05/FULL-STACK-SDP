@@ -1,0 +1,3 @@
+spring.application.name=SDPprojet
+server.port=8080
+

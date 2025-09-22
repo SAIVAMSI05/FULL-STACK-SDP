@@ -1,0 +1,27 @@
+@Service
+public class FoodServiceImpl implements FoodService {
+
+    @Autowired
+    private FoodRepository foodRepository;
+
+    @Override
+    public Food addFood(Food food) {
+        food.setAvailable("YES"); // mark as available
+        return foodRepository.save(food);
+    }
+
+    @Override
+    public void deleteFood(Long id) {
+        // Instead of deleting from DB → set as unavailable
+        Food food = foodRepository.findById(id).orElse(null);
+        if (food != null) {
+            food.setAvailable("NO"); // mark as unavailable
+            foodRepository.save(food);
+        }
+    }
+
+    @Override
+    public List<Food> getAllFoods() {
+        return foodRepository.findAll();
+    }
+}

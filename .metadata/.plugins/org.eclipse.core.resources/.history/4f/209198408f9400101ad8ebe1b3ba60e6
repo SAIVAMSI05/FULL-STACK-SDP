@@ -1,0 +1,32 @@
+package com.klef.sdp.controller;
+
+import com.klef.sdp.model.Admin;
+import com.klef.sdp.service.AdminService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/admin")
+public class AdminController {
+
+    @Autowired
+    private AdminService adminService;
+
+    // Register admin
+    @PostMapping("/register")
+    public ResponseEntity<Admin> register(@RequestBody Admin admin) {
+        return ResponseEntity.ok(adminService.registerAdmin(admin));
+    }
+
+    // Login
+    @PostMapping("/login")
+    public ResponseEntity<Admin> login(@RequestParam String email, @RequestParam String password) {
+        Admin admin = adminService.login(email, password);
+        if (admin != null) {
+            return ResponseEntity.ok(admin);
+        } else {
+            return ResponseEntity.status(401).build(); // Unauthorized
+        }
+    }
+}
